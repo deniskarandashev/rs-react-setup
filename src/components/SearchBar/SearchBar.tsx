@@ -1,8 +1,8 @@
 import { useState, type SyntheticEvent } from 'react';
-import type { Units } from '../../types/weather';
+import type { Units, WeatherDataRequest } from '../../types/weather';
 
 interface SearchBarProps {
-  onSearch: (city: string, units: Units) => void;
+  onSearch: (request: WeatherDataRequest) => void;
 }
 
 const SearchBar = ({ onSearch }: SearchBarProps) => {
@@ -17,7 +17,7 @@ const SearchBar = ({ onSearch }: SearchBarProps) => {
   const handleSearch = () => {
     const trimmedCity = city.trim();
     if (!trimmedCity) return;
-    onSearch(trimmedCity, units);
+    onSearch({ city: trimmedCity, units, id: crypto.randomUUID() });
   };
 
   return (

@@ -39,3 +39,11 @@
 - **Decision & justification:** Student chose Open-Meteo because it avoids registration, API keys, and a backend while exercising coordinates and HTTP; MSW will isolate network requests in tests. A custom hook keeps request logic separate, reusable, and easier to test. `AbortController` cancels requests made obsolete by a later search or effect cleanup.
 - **Concepts explained:** A custom hook can encapsulate stateful request logic; an effect cleanup function can abort its in-flight request; MSW intercepts network traffic for tests.
 - **TODO:** Define the weather hook's input and returned state before implementing Feature 3.
+
+## 2026-12-09 — Feature 3 weather fetching and error handling
+
+- **Did:** Implemented Open-Meteo geocoding and current-weather requests through `useWeather`, including selected units, loading state, abort cleanup, response validation, and categorized user-facing errors. `pnpm lint`, `pnpm format`, `pnpm build`, and `pnpm test` pass; the test suite still contains only the starter smoke test.
+- **Options considered:** Followed the previously logged choices: Open-Meteo, a custom hook, `AbortController`, and distinct user-facing error categories.
+- **Decision & justification:** The student's previously recorded Feature 3 decisions remain unchanged; no new design decision was made in this implementation checkpoint.
+- **Concepts explained:** Network failures are normalized at the fetch boundary; the error mapper converts typed failures into UI-safe messages; aborted obsolete requests are ignored.
+- **TODO:** Add request and error behavior tests with MSW under Feature 8.
