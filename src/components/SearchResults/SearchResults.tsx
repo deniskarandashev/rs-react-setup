@@ -30,7 +30,7 @@ function handleAddLocation(
     units: searchRequest.units,
     status: 'success',
     weather: {
-      tempC: weather.current.temperature_2m,
+      temp: weather.current.temperature_2m,
       code: weather.current.weather_code,
       fetchedAt: Date.now(),
     },

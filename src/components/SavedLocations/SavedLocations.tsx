@@ -22,7 +22,7 @@ async function refetchSavedLocation(
       type: 'REFETCH_SUCCESS',
       id: location.id,
       weather: {
-        tempC: weather.current.temperature_2m,
+        temp: weather.current.temperature_2m,
         code: weather.current.weather_code,
         fetchedAt: Date.now(),
       },
@@ -60,7 +60,7 @@ const SavedLocationItem = ({
       {location.status === 'success' && location.weather && (
         <span>
           {' '}
-          {location.weather.tempC}°{location.units === 'metric' ? 'C' : 'F'}
+          {location.weather.temp}°{location.units === 'metric' ? 'C' : 'F'}
         </span>
       )}
       <button

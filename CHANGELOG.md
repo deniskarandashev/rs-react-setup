@@ -87,3 +87,11 @@
 - **Decision & justification:** Student chose the raw value with a unit-neutral field because it is universal and avoids frontend conversion logic.
 - **Concepts explained:** The `tempC` name implies Celsius; `temp` paired with `units` represents the raw measurement without that mismatch.
 - **TODO:** The data-shape discrepancy is resolved between `docs/TASK.md` and `SavedLocation`; add a focused Refetch behavior test before considering the feature verified.
+
+## 2026-12-11 — Feature 5 localStorage persistence
+
+- **Did:** Added the reusable `useLocalStorage` hook and connected the saved-locations state in `App` to it. The hook reads the initial value from localStorage and writes state changes back. `pnpm test`, `pnpm build`, `pnpm lint`, and targeted formatting checks pass.
+- **Options considered:** Inline persistence or a reusable custom hook; Feature 5 explicitly requires the reusable `useLocalStorage` hook. Reading: `docs/TASK.md` → Feature 5; `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** No discretionary implementation choice: the task requires a custom hook for persistence, so `useLocalStorage` was implemented and used by `App`.
+- **Concepts explained:** A lazy state initializer reads persisted data on mount; an effect synchronizes later state changes to localStorage.
+- **TODO:** The suite currently has only the starter heading smoke test; add a hook/persistence test and verify restoration after reload as part of Feature 8.

@@ -39,7 +39,7 @@ export interface SavedLocation {
   latitude: number;
   longitude: number;
   units: Units;
-  weather?: { tempC: number; code: number; fetchedAt: number };
+  weather?: { temp: number; code: number; fetchedAt: number };
   status: Status;
   error?: string;
 }
