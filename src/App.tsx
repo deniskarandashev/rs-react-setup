@@ -5,6 +5,8 @@ import SearchResults from './components/SearchResults/SearchResults';
 import SavedLocations from './components/SavedLocations/SavedLocations';
 import { savedLocationsReducer } from './services/locationUtil';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary';
+import { TestComponent } from './components/ErrorBoundary/TestComponent';
 
 export function App() {
   const [searchRequest, setSearchRequest] = useState<WeatherDataRequest | null>(null);
@@ -31,9 +33,14 @@ export function App() {
   return (
     <main>
       <h1>Weather Dashboard</h1>
-      <SearchBar onSearch={setSearchRequest} />
-      <SearchResults searchRequest={searchRequest} addLocation={addLocation} />
-      <SavedLocations savedLocations={storedLocations} dispatch={dispatchSavedLocations} />
+      <ErrorBoundary>
+        <TestComponent />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <SearchBar onSearch={setSearchRequest} />
+        <SearchResults searchRequest={searchRequest} addLocation={addLocation} />
+        <SavedLocations savedLocations={storedLocations} dispatch={dispatchSavedLocations} />
+      </ErrorBoundary>
     </main>
   );
 }

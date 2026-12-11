@@ -95,3 +95,19 @@
 - **Decision & justification:** No discretionary implementation choice: the task requires a custom hook for persistence, so `useLocalStorage` was implemented and used by `App`.
 - **Concepts explained:** A lazy state initializer reads persisted data on mount; an effect synchronizes later state changes to localStorage.
 - **TODO:** The suite currently has only the starter heading smoke test; add a hook/persistence test and verify restoration after reload as part of Feature 8.
+
+## 2026-12-11 — Feature 7 Error Boundary placement
+
+- **Did:** Reviewed the Error Boundary, fallback, logging, and test trigger. The boundary mechanics are present, but the current `App` places the boundary only around `TestComponent`; no source code was changed.
+- **Options considered:** Keep the boundary around only the demo widget or place it around the main UI subtree together with the test trigger. Criteria: which render failures should be contained and which UI subtree should remain independent. Reading: `docs/README.md` → Error Boundary design.
+- **Decision & justification:** Student chose the main UI subtree: “Error Boundary should catch unexpected errors during rendering of React components that can make the corresponding part of the interface unusable. The chosen subtree should be independent.”
+- **Concepts explained:** An Error Boundary only catches render errors in its descendants; components outside its subtree are not protected by it.
+- **TODO:** Adjust the boundary placement in `App`; the Feature 7 files currently fail targeted Oxfmt checks. Add a behavior test for the fallback and test trigger under Feature 8.
+
+## 2026-12-11 — Feature 7 independent error-boundary areas
+
+- **Did:** Rechecked the updated `App`: the test demo and primary application UI now sit inside separate Error Boundary instances.
+- **Options considered:** Use one shared boundary for the main UI and demo, or keep separate boundaries so errors in each functional area are isolated.
+- **Decision & justification:** Student chose separate boundaries because “we will consider these two different functional areas.”
+- **Concepts explained:** Separate boundaries contain failures to their respective subtrees; a demo error need not replace the main application UI.
+- **TODO:** The current placement matches the selected design. `pnpm test`, `pnpm build`, and `pnpm lint` pass; targeted Oxfmt checks still fail. Add an automated fallback/trigger test under Feature 8.
