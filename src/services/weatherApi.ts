@@ -1,4 +1,9 @@
-import type { GeocodingResult, WeatherDataResponse, Units, FullWeatherDataResponse } from '../types/weather';
+import type {
+  GeocodingResult,
+  WeatherDataResponse,
+  Units,
+  FullWeatherDataResponse,
+} from '../types/weather';
 import { isAbortError, WeatherApiError } from './errorUtil';
 
 function isRecord(value: unknown): value is Record<string, unknown> {

@@ -11,7 +11,7 @@ export function App() {
   const [savedLocations, dispatchSavedLocations] = useReducer(savedLocationsReducer, []);
 
   const addLocation = (location: SavedLocation) => {
-    if (savedLocations.some(loc => loc.id === location.id)) return;
+    if (savedLocations.some((loc) => loc.id === location.id)) return;
     dispatchSavedLocations({ type: 'ADD', location });
   };
 

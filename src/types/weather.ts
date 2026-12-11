@@ -37,13 +37,13 @@ export interface SavedLocation {
   name: string;
   latitude: number;
   longitude: number;
-  units: Units; // per-location, chosen at search time
-  weather?: { tempC: number; code: number; fetchedAt: number }; // cached result
-  status: Status; // per-item fetch lifecycle
+  units: Units;
+  weather?: { tempC: number; code: number; fetchedAt: number };
+  status: Status;
   error?: string;
 }
 
 export type SavedLocationsAction =
   | { type: 'REFETCH'; id: SavedLocation['id'] }
   | { type: 'REMOVE'; id: SavedLocation['id'] }
-  | { type: 'ADD', location: SavedLocation };
+  | { type: 'ADD'; location: SavedLocation };

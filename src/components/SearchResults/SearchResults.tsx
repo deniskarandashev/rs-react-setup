@@ -1,6 +1,53 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { useWeather } from '../../hooks/useWeather';
-import type { SavedLocation, WeatherDataRequest } from '../../types/weather';
+import type {
+  SavedLocation,
+  Units,
+  WeatherDataRequest,
+  WeatherDataResponse,
+} from '../../types/weather';
+
+function handleAddLocation(
+  status: string,
+  weather: WeatherDataResponse | null,
+  searchRequest: WeatherDataRequest | null,
+  savedRequestId: RefObject<string | null>,
+  addLocation: {
+    (location: SavedLocation): void;
+    (arg0: {
+      id: string;
+      name: string;
+      latitude: number;
+      longitude: number;
+      units: Units;
+      status: string;
+    }): void;
+  },
+) {
+  if (
+    status !== 'success' ||
+    !weather ||
+    !searchRequest ||
+    savedRequestId.current === searchRequest.id
+  )
+    return;
+
+  savedRequestId.current = searchRequest.id;
+  addLocation({
+    id: searchRequest?.id ?? '',
+    name: searchRequest?.city ?? '',
+    latitude:
+      searchRequest && 'latitude' in searchRequest && typeof searchRequest.latitude === 'number'
+        ? searchRequest.latitude
+        : 0,
+    longitude:
+      searchRequest && 'longitude' in searchRequest && typeof searchRequest.longitude === 'number'
+        ? searchRequest.longitude
+        : 0,
+    units: searchRequest?.units ?? 'metric',
+    status: 'success',
+  });
+}
 
 const SearchResults = ({
   searchRequest,
@@ -13,29 +60,7 @@ const SearchResults = ({
   const savedRequestId = useRef<string | null>(null);
 
   useEffect(() => {
-    if (
-      status !== 'success' ||
-      !weather ||
-      !searchRequest ||
-      savedRequestId.current === searchRequest.id
-    )
-      return;
-
-    savedRequestId.current = searchRequest.id;
-    addLocation({
-      id: searchRequest?.id ?? '',
-      name: searchRequest?.city ?? '',
-      latitude:
-        searchRequest && 'latitude' in searchRequest && typeof searchRequest.latitude === 'number'
-          ? searchRequest.latitude
-          : 0,
-      longitude:
-        searchRequest && 'longitude' in searchRequest && typeof searchRequest.longitude === 'number'
-          ? searchRequest.longitude
-          : 0,
-      units: searchRequest?.units ?? 'metric',
-      status: 'success',
-    });
+    handleAddLocation(status, weather, searchRequest, savedRequestId, addLocation);
   }, [addLocation, searchRequest, status, weather]);
 
   return (
