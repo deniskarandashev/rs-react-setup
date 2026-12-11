@@ -20,12 +20,30 @@ export interface WeatherDataResponse {
 }
 
 export interface GeocodingResult {
-  name: string;
+  name?: string;
   latitude: number;
   longitude: number;
   country?: string;
 }
 
+export interface FullWeatherDataResponse extends WeatherDataResponse, GeocodingResult {}
+
 export interface GeocodingResponse {
   results?: GeocodingResult[];
 }
+
+export interface SavedLocation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units; // per-location, chosen at search time
+  weather?: { tempC: number; code: number; fetchedAt: number }; // cached result
+  status: Status; // per-item fetch lifecycle
+  error?: string;
+}
+
+export type SavedLocationsAction =
+  | { type: 'REFETCH'; id: SavedLocation['id'] }
+  | { type: 'REMOVE'; id: SavedLocation['id'] }
+  | { type: 'ADD', location: SavedLocation };

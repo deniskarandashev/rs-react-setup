@@ -47,3 +47,35 @@
 - **Decision & justification:** The student's previously recorded Feature 3 decisions remain unchanged; no new design decision was made in this implementation checkpoint.
 - **Concepts explained:** Network failures are normalized at the fetch boundary; the error mapper converts typed failures into UI-safe messages; aborted obsolete requests are ignored.
 - **TODO:** Add request and error behavior tests with MSW under Feature 8.
+
+## 2026-12-09 — Saved-locations reducer choice
+
+- **Did:** Student chose `useReducer` for the saved-locations collection; no implementation code was changed.
+- **Options considered:** `useState` or `useReducer`; considered consistency of add/remove/refetch and per-item lifecycle updates, plus isolated testability. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** Student chose `useReducer`: “очевидно что useReducer - мы накапливаем сущности”.
+- **Concepts explained:** A reducer centralizes state transitions behind typed actions.
+- **TODO:** Decide how weather success becomes a saved-location action and when that update is triggered.
+
+## 2026-12-09 — Save successful searches automatically
+
+- **Did:** Student chose to save a location after a successful search; no implementation code was changed.
+- **Options considered:** Save automatically after success or save only after an explicit user action; considered whether any successful lookup should change the saved list, user control, duplicate prevention, and where the update is initiated. Reading: `docs/TASK.md` → Feature 4 and `docs/hooks.md` → Basic Hooks (`useEffect`).
+- **Decision & justification:** Student chose automatic saving: “успешный поиск говорит о том что запрос корректный - незачем сохранять некорректные данные”.
+- **Concepts explained:** A reducer action must carry the domain data needed to update the saved-location collection.
+- **TODO:** Sketch where geocoding and weather data are combined into a complete `SavedLocation` and how success triggers one reducer action outside render.
+
+## 2026-12-09 — Deferring the uniqueness rule
+
+- **Did:** Identified repeated dispatch during render as the source of unbounded saved-list growth; no implementation code was changed.
+- **Options considered:** Define duplicates by normalized city name, city plus country, or city plus units; criteria include whether same-name cities and different units should be separate. No uniqueness rule was selected.
+- **Decision & justification:** Deferred by student — first explain how the render-update loop causes memory growth; revisit the uniqueness rule afterward.
+- **Concepts explained:** A state update during render can restart rendering; random IDs make each repeated add appear new.
+- **TODO:** Decide the stable business key for uniqueness and sketch the successful-search data flow before implementation.
+
+## 2026-12-11 — Preventing removed locations from returning
+
+- **Did:** Moved auto-save out of the `SearchResults` render body into an effect, guarded by the successful request ID, and added a regression test that searches, removes the saved location, and verifies the empty state remains.
+- **Options considered:** Implemented the selected one-time success effect; alternatives were saving from request-completion handling or requiring explicit user action.
+- **Decision & justification:** Student chose the one-time success effect; justification remains owed as recorded above.
+- **Concepts explained:** Effects run after rendering; a ref stores which request was already saved without causing another render, so deleting the location does not replay the same save.
+- **TODO:** `pnpm test -- src/App.test.tsx` and `git diff --check` pass. Build and lint remain blocked by existing unused imports in `src/App.tsx`; lint also reports inline-comment warnings in `src/types/weather.ts`. `pnpm format` reports pre-existing formatting issues in other modified files.

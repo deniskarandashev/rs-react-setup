@@ -1,4 +1,4 @@
-import type { GeocodingResult, WeatherDataResponse, Units } from '../types/weather';
+import type { GeocodingResult, WeatherDataResponse, Units, FullWeatherDataResponse } from '../types/weather';
 import { isAbortError, WeatherApiError } from './errorUtil';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -113,7 +113,7 @@ export async function fetchWeather(
   longitude: number,
   units: Units,
   signal: AbortSignal,
-): Promise<WeatherDataResponse> {
+): Promise<FullWeatherDataResponse> {
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
@@ -128,5 +128,5 @@ export async function fetchWeather(
   if (!isWeatherDataResponse(data)) {
     throw new WeatherApiError('invalid-response');
   }
-  return data;
+  return { ...data, latitude, longitude };
 }
