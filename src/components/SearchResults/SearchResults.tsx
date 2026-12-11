@@ -2,27 +2,16 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { useWeather } from '../../hooks/useWeather';
 import type {
   SavedLocation,
-  Units,
+  FullWeatherDataResponse,
   WeatherDataRequest,
-  WeatherDataResponse,
 } from '../../types/weather';
 
 function handleAddLocation(
   status: string,
-  weather: WeatherDataResponse | null,
+  weather: FullWeatherDataResponse | null,
   searchRequest: WeatherDataRequest | null,
   savedRequestId: RefObject<string | null>,
-  addLocation: {
-    (location: SavedLocation): void;
-    (arg0: {
-      id: string;
-      name: string;
-      latitude: number;
-      longitude: number;
-      units: Units;
-      status: string;
-    }): void;
-  },
+  addLocation: (location: SavedLocation) => void,
 ) {
   if (
     status !== 'success' ||
@@ -34,18 +23,17 @@ function handleAddLocation(
 
   savedRequestId.current = searchRequest.id;
   addLocation({
-    id: searchRequest?.id ?? '',
-    name: searchRequest?.city ?? '',
-    latitude:
-      searchRequest && 'latitude' in searchRequest && typeof searchRequest.latitude === 'number'
-        ? searchRequest.latitude
-        : 0,
-    longitude:
-      searchRequest && 'longitude' in searchRequest && typeof searchRequest.longitude === 'number'
-        ? searchRequest.longitude
-        : 0,
-    units: searchRequest?.units ?? 'metric',
+    id: searchRequest.id,
+    name: searchRequest.city ?? '',
+    latitude: weather.latitude,
+    longitude: weather.longitude,
+    units: searchRequest.units,
     status: 'success',
+    weather: {
+      tempC: weather.current.temperature_2m,
+      code: weather.current.weather_code,
+      fetchedAt: Date.now(),
+    },
   });
 }
 

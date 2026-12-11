@@ -3,11 +3,11 @@ import type { Dispatch, SetStateAction } from 'react';
 
 import { fetchWeather, searchCity } from '../services/weatherApi';
 
-import type { Status, Units, WeatherDataRequest, WeatherDataResponse } from '../types/weather';
+import type { FullWeatherDataResponse, Status, Units, WeatherDataRequest } from '../types/weather';
 import { getWeatherErrorMessage, isAbortError } from '../services/errorUtil';
 
 interface WeatherState {
-  weather: WeatherDataResponse | null;
+  weather: FullWeatherDataResponse | null;
   status: Status;
   error: string | null;
 }
@@ -31,7 +31,7 @@ async function loadWeather(
   city: string,
   units: Units,
   signal: AbortSignal,
-): Promise<WeatherDataResponse> {
+): Promise<FullWeatherDataResponse> {
   const cityResult = await searchCity(city, signal);
 
   if (signal.aborted) {

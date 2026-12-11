@@ -7,7 +7,19 @@ export function savedLocationsReducer(
   switch (action.type) {
     case 'REFETCH':
       return state.map((location) =>
-        location.id === action.id ? { ...location, status: 'loading' } : location,
+        location.id === action.id ? { ...location, status: 'loading', error: undefined } : location,
+      );
+    case 'REFETCH_SUCCESS':
+      return state.map((location) =>
+        location.id === action.id
+          ? { ...location, status: 'success', weather: action.weather, error: undefined }
+          : location,
+      );
+    case 'REFETCH_ERROR':
+      return state.map((location) =>
+        location.id === action.id
+          ? { ...location, status: 'error', error: action.error }
+          : location,
       );
     case 'REMOVE':
       return state.filter((location) => location.id !== action.id);

@@ -33,6 +33,8 @@ function isWeatherDataResponse(value: unknown): value is WeatherDataResponse {
   return (
     typeof current.temperature_2m === 'number' &&
     Number.isFinite(current.temperature_2m) &&
+    typeof current.weather_code === 'number' &&
+    Number.isFinite(current.weather_code) &&
     typeof current.wind_speed_10m === 'number' &&
     Number.isFinite(current.wind_speed_10m) &&
     typeof currentUnits.temperature_2m === 'string' &&

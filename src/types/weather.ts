@@ -15,6 +15,7 @@ export interface WeatherDataResponse {
   };
   current: {
     temperature_2m: number;
+    weather_code: number;
     wind_speed_10m: number;
   };
 }
@@ -45,5 +46,11 @@ export interface SavedLocation {
 
 export type SavedLocationsAction =
   | { type: 'REFETCH'; id: SavedLocation['id'] }
+  | {
+      type: 'REFETCH_SUCCESS';
+      id: SavedLocation['id'];
+      weather: NonNullable<SavedLocation['weather']>;
+    }
+  | { type: 'REFETCH_ERROR'; id: SavedLocation['id']; error: string }
   | { type: 'REMOVE'; id: SavedLocation['id'] }
   | { type: 'ADD'; location: SavedLocation };
