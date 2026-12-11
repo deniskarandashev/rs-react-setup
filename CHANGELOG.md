@@ -79,3 +79,11 @@
 - **Decision & justification:** Student chose the one-time success effect; justification remains owed as recorded above.
 - **Concepts explained:** Effects run after rendering; a ref stores which request was already saved without causing another render, so deleting the location does not replay the same save.
 - **TODO:** `pnpm test -- src/App.test.tsx` and `git diff --check` pass. Build and lint remain blocked by existing unused imports in `src/App.tsx`; lint also reports inline-comment warnings in `src/types/weather.ts`. `pnpm format` reports pre-existing formatting issues in other modified files.
+
+## 2026-12-11 — Feature 4 temperature shape clarification
+
+- **Did:** Student updated the Feature 4 example in `docs/TASK.md` from `weather.tempC` to `weather.temp`, aligning the task shape with the selected raw API value and per-location `units`. The coordinator clarified in chat that the interface was an example and could be modified.
+- **Options considered:** Keep the example's Celsius-specific field and normalize cached values, or retain the raw API temperature and make the field unit-neutral. The student selected the latter; `units` identifies the temperature's unit.
+- **Decision & justification:** Student chose the raw value with a unit-neutral field because it is universal and avoids frontend conversion logic.
+- **Concepts explained:** The `tempC` name implies Celsius; `temp` paired with `units` represents the raw measurement without that mismatch.
+- **TODO:** The data-shape discrepancy is resolved between `docs/TASK.md` and `SavedLocation`; add a focused Refetch behavior test before considering the feature verified.
