@@ -111,3 +111,11 @@
 - **Decision & justification:** Student chose separate boundaries because “we will consider these two different functional areas.”
 - **Concepts explained:** Separate boundaries contain failures to their respective subtrees; a demo error need not replace the main application UI.
 - **TODO:** The current placement matches the selected design. `pnpm test`, `pnpm build`, and `pnpm lint` pass; targeted Oxfmt checks still fail. Add an automated fallback/trigger test under Feature 8.
+
+## 2026-12-12 — Feature 8 unit and coverage tests
+
+- **Did:** Added behavior tests for the app, Error Boundary, saved locations/refetch, search form, `useLocalStorage`, `useWeather`, error utilities, reducer, and weather API. All external weather requests are mocked. `pnpm build`, `pnpm format`, `pnpm coverage`, and `pnpm lint` pass.
+- **Options considered:** Vitest mocks or MSW for network isolation; tests use Vitest mocks for the weather API and fetch boundary.
+- **Decision & justification:** No additional student design decision was made in this verification update; the tests follow the existing Feature 8 requirements and selected stack.
+- **Concepts explained:** Behavior tests assert user-visible outcomes and state transitions; service tests isolate and validate API request/response behavior.
+- **TODO:** 40 tests pass across 9 files. Coverage: statements 93.15%, branches 89.67%, functions 100%, lines 96.53%. Oxlint exits successfully but reports `max-lines-per-function` warnings in `useWeather.test.ts`, `weatherApi.test.ts`, and `SavedLocations.test.tsx`; consider splitting these tests.
