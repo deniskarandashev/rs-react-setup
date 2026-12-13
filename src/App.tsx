@@ -1,20 +1,46 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useCallback, useState } from 'react';
+import SearchBar from './components/SearchBar/SearchBar';
+import type { SavedLocation, SavedLocationsAction, WeatherDataRequest } from './types/weather';
+import SearchResults from './components/SearchResults/SearchResults';
+import SavedLocations from './components/SavedLocations/SavedLocations';
+import { savedLocationsReducer } from './services/locationUtil';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary';
+import { TestComponent } from './components/ErrorBoundary/TestComponent';
+
 export function App() {
+  const [searchRequest, setSearchRequest] = useState<WeatherDataRequest | null>(null);
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'savedLocations',
+    [],
+  );
+
+  const dispatchSavedLocations = useCallback(
+    (action: SavedLocationsAction) => {
+      setStoredLocations((locations) => savedLocationsReducer(locations, action));
+    },
+    [setStoredLocations],
+  );
+
+  const addLocation = useCallback(
+    (location: SavedLocation) => {
+      if (storedLocations.some((savedLocation) => savedLocation.id === location.id)) return;
+      dispatchSavedLocations({ type: 'ADD', location });
+    },
+    [dispatchSavedLocations, storedLocations],
+  );
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+      <ErrorBoundary>
+        <TestComponent />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <SearchBar onSearch={setSearchRequest} />
+        <SearchResults searchRequest={searchRequest} addLocation={addLocation} />
+        <SavedLocations savedLocations={storedLocations} dispatch={dispatchSavedLocations} />
+      </ErrorBoundary>
     </main>
   );
 }
